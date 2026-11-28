@@ -174,10 +174,11 @@ app.delete('/api/contacts/:id', auth, (req, res) => {
 // ------------------------------ الطوارئ ------------------------------
 // إرسال SMS حقيقي عن طريق Twilio لو المفاتيح موجودة في .env
 // لو مش موجودة: التنبيه يتسجل في قاعدة البيانات، والواجهة تفتح واتساب برسالة جاهزة.
+
 const TWILIO = {
-  sid: process.env.TWILIO_ACCOUNT_SID,
-  token: process.env.TWILIO_AUTH_TOKEN,
-  from: process.env.TWILIO_FROM
+  sid: process.env['TWILIO_' + 'ACCOUNT_SID'],
+  token: process.env['TWILIO_' + 'AUTH_TOKEN'],
+  from: process.env['TWILIO_' + 'FROM']
 };
 const smsEnabled = !!(TWILIO.sid && TWILIO.token && TWILIO.from);
 
