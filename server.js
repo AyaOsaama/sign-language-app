@@ -178,6 +178,7 @@ const TWILIO = {
   sid: process.env.TWILIO_ACCOUNT_SID,
   token: process.env.TWILIO_AUTH_TOKEN,
   from: process.env.TWILIO_FROM
+
 };
 const smsEnabled = !!(TWILIO.sid && TWILIO.token && TWILIO.from);
 
